@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Оформление заказа — София{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <h1 class="mb-4">Оформление заказа</h1>
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button class="btn btn-success btn-lg">Подтвердить заказ</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h2 class="h4">Ваш заказ</h2>
+                    {% for item in cart %}
+                        <div class="d-flex justify-content-between border-bottom py-2">
+                            <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                            <span>{{ item.total_price }} €</span>
+                        </div>
+                    {% endfor %}
+                    <div class="d-flex justify-content-between pt-3 fs-5 fw-bold">
+                        <span>Итого</span><span>{{ cart.get_total_price }} €</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

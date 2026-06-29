@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — София{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row g-5">
+        <div class="col-lg-6">
+            <img id="mainProductImage" src="{{ product.main_image.url }}"
+                 class="img-fluid rounded-4 shadow-sm product-main-image" alt="{{ product.name }}">
+            {% if product.images.all %}
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button class="gallery-thumb border-0 p-0 bg-transparent" data-src="{{ product.main_image.url }}">
+                        <img src="{{ product.main_image.url }}" alt="{{ product.name }}">
+                    </button>
+                    {% for image in product.images.all %}
+                        <button class="gallery-thumb border-0 p-0 bg-transparent" data-src="{{ image.image.url }}">
+                            <img src="{{ image.image.url }}" alt="{{ image.alt_text|default:product.name }}">
+                        </button>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+        <div class="col-lg-6">
+            <div class="text-secondary mb-2">{{ product.category.name }}</div>
+            <h1>{{ product.name }}</h1>
+            <div class="my-3">
+                <strong class="display-6">{{ product.price }} €</strong>
+                {% if product.old_price %}<del class="text-secondary ms-2">{{ product.old_price }} €</del>{% endif %}
+            </div>
+            <p>{{ product.description|linebreaks }}</p>
+            <p><strong>Единица:</strong> {{ product.unit }}</p>
+            <p><strong>Остаток:</strong> {{ product.stock }}</p>
+
+            {% if product.is_in_stock %}
+                <form class="d-flex gap-2 align-items-end" action="{% url 'cart:add' product.id %}" method="post">
+                    {% csrf_token %}
+                    <div>
+                        <label class="form-label">Количество</label>
+                        <input class="form-control" type="number" name="quantity" min="1" max="{{ product.stock }}" value="1">
+                    </div>
+                    <input type="hidden" name="next" value="{% url 'cart:detail' %}">
+                    <button class="btn btn-success btn-lg">Добавить в корзину</button>
+                </form>
+            {% else %}
+                <div class="alert alert-secondary">Товара сейчас нет в наличии.</div>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if related_products %}
+        <h2 class="mt-5 mb-4">Похожие товары</h2>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+            {% for product in related_products %}
+                {% include "includes/product_card.html" %}
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+
+<script>
+document.querySelectorAll(".gallery-thumb").forEach((button) => {
+    button.addEventListener("click", () => {
+        document.getElementById("mainProductImage").src = button.dataset.src;
+    });
+});
+</script>
+{% endblock %}

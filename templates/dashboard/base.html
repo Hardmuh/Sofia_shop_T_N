@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row g-4">
+        <aside class="col-lg-2">
+            <div class="list-group shadow-sm">
+                <a class="list-group-item list-group-item-action" href="{% url 'dashboard:index' %}">Обзор</a>
+                <a class="list-group-item list-group-item-action" href="{% url 'dashboard:product_list' %}">Товары</a>
+                <a class="list-group-item list-group-item-action" href="{% url 'dashboard:category_list' %}">Категории</a>
+                <a class="list-group-item list-group-item-action" href="{% url 'dashboard:order_list' %}">Заказы</a>
+            </div>
+        </aside>
+        <section class="col-lg-10">
+            {% block dashboard_content %}{% endblock %}
+        </section>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Каталог — София{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">{% if category %}{{ category.name }}{% else %}Каталог{% endif %}</h1>
+
+    <form class="row g-2 mb-4" method="get">
+        <div class="col-md-6">
+            <input class="form-control" name="q" value="{{ query }}" placeholder="Поиск товара">
+        </div>
+        <div class="col-md-3">
+            <select class="form-select" name="sort">
+                <option value="new" {% if sort == "new" %}selected{% endif %}>Сначала новые</option>
+                <option value="price_asc" {% if sort == "price_asc" %}selected{% endif %}>Цена по возрастанию</option>
+                <option value="price_desc" {% if sort == "price_desc" %}selected{% endif %}>Цена по убыванию</option>
+                <option value="name" {% if sort == "name" %}selected{% endif %}>По названию</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-success w-100">Применить</button>
+        </div>
+    </form>
+
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a class="btn btn-sm {% if not category %}btn-success{% else %}btn-outline-success{% endif %}"
+           href="{% url 'catalog:product_list' %}">Все</a>
+        {% for item in categories %}
+            <a class="btn btn-sm {% if category == item %}btn-success{% else %}btn-outline-success{% endif %}"
+               href="{{ item.get_absolute_url }}">{{ item.name }}</a>
+        {% endfor %}
+    </div>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        {% for product in page_obj %}
+            {% include "includes/product_card.html" %}
+        {% empty %}
+            <p>Товары не найдены.</p>
+        {% endfor %}
+    </div>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="mt-5">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+                <li class="page-item"><a class="page-link" href="?q={{ query }}&sort={{ sort }}&page={{ page_obj.previous_page_number }}">Назад</a></li>
+            {% endif %}
+            <li class="page-item disabled"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+            {% if page_obj.has_next %}
+                <li class="page-item"><a class="page-link" href="?q={{ query }}&sort={{ sort }}&page={{ page_obj.next_page_number }}">Вперёд</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

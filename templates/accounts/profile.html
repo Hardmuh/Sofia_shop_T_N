@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Личный кабинет — София{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Личный кабинет</h1>
+        <a class="btn btn-outline-success" href="{% url 'orders:history' %}">Мои заказы</a>
+    </div>
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-md-6">{{ user_form.as_p }}</div>
+                    <div class="col-md-6">{{ profile_form.as_p }}</div>
+                </div>
+                <button class="btn btn-success">Сохранить</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

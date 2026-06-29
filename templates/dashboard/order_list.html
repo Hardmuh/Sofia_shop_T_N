@@ -1,0 +1,20 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Заказы — панель{% endblock %}
+{% block dashboard_content %}
+<h1 class="mb-4">Заказы</h1>
+<div class="table-responsive">
+<table class="table bg-white">
+    <thead><tr><th>№</th><th>Покупатель</th><th>Телефон</th><th>Статус</th><th>Дата</th><th></th></tr></thead>
+    <tbody>
+    {% for order in orders %}
+        <tr>
+            <td>{{ order.id }}</td><td>{{ order.first_name }} {{ order.last_name }}</td>
+            <td>{{ order.phone }}</td><td>{{ order.get_status_display }}</td>
+            <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+            <td><a class="btn btn-sm btn-outline-primary" href="{% url 'dashboard:order_update' order.id %}">Открыть</a></td>
+        </tr>
+    {% empty %}<tr><td colspan="6">Заказов нет.</td></tr>{% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}
